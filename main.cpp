@@ -25,7 +25,24 @@ void message(int a){
     }else if(a==5){
         std::cout<<"Invalid input, restart the program.\n";
     }else if(a==6){
-        std::cout<<"Enter the functions co-domain/y range from smallest to biggest (eg. 5,2 (with pervious domain): f(x): [3,4]->[5,2])\n";
+        std::cout<<"Enter the function's co-domain/y range from smallest to biggest (eg. 5,2 (with pervious domain): f(x): [3,4]->[5,2])\n";
+    }
+}
+void printbar(double cy,double ymin,double ymax, int mb){
+    int barl=0;
+    if(cy>0&&ymax>0){
+        barl=static_cast<int>((cy/ymax)*mb);
+    }else if(cy<0&&ymin<0){
+        barl=static_cast<int>((cy/ymin)*mb);
+    }
+    if(cy<0){
+        for(int p=0;p<barl;++p){
+            std::cout<<"-";
+        }
+    }else if(cy>0){
+        for(int p=0;p<barl;++p){
+        std::cout<<"*";
+        }
     }
 }
 int main(){
@@ -44,23 +61,15 @@ int main(){
     }
     for(double x=xmin;x<=xmax;x+=step){
     coord pt;pt.x=x;pt.y=f(choice,x);
-    int point=static_cast<int>(pt.y);
-    if(point<-40){
-        point=-40;
+    double cy=pt.y;
+    if(cy<ymin){
+        cy=ymin;
     }
-    if(point>40){
-        point=40;
+    if(cy>ymax){
+        cy=ymax;
     }
-    std::cout<<"("<<pt.x<<", "<<pt.y<<") ";
-    if(point<0){
-        for(int p=0;p<-point;++p){
-            std::cout<<"-";
-        }
-    }else if(point>0){
-        for(int p=0;p<point;++p){
-        std::cout<<"*";
-        }
-    }
+    std::cout<<"("<<pt.x<<", "<<pt.y<<")";
+    printbar(cy,ymin,ymax,mb);
     std::cout<<"\n";
     }
     return 0;
