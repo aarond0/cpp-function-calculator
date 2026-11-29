@@ -28,6 +28,15 @@ void message(int a){
         std::cout<<"Enter the function's co-domain/y range from smallest to biggest (eg. 5,2 (with pervious domain): f(x): [3,4]->[5,2])\n";
     }
 }
+double clampy(double y,double ymin,double ymax){
+    if(y<ymin){
+        return ymin;
+    }
+    if(y>ymax){
+        return ymax;
+    }
+    return y;
+}
 void printbar(double cy,double ymin,double ymax, int mb){
     int barl=0;
     if(cy>0&&ymax>0){
@@ -61,14 +70,8 @@ int main(){
     }
     for(double x=xmin;x<=xmax;x+=step){
     coord pt;pt.x=x;pt.y=f(choice,x);
-    double cy=pt.y;
-    if(cy<ymin){
-        cy=ymin;
-    }
-    if(cy>ymax){
-        cy=ymax;
-    }
-    std::cout<<"("<<pt.x<<", "<<pt.y<<")";
+    double cy=clampy(pt.y,ymin,ymax);
+    std::cout<<"("<<pt.x<<", "<<pt.y<<") ";
     printbar(cy,ymin,ymax,mb);
     std::cout<<"\n";
     }

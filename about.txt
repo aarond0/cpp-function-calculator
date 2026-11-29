@@ -1,4 +1,4 @@
 main.cpp contains a program that's supposed to do something with functions, even i am not fully sure what it's meant to do by now
 i've yet to actually do something useufl with the calculator
 for most of the coding i've used gemini since it's practically free and provides enough tokens for all my coding needs
-expect this not to work and probably hit you with a few compiler errors, it works fine for me (as of 17:17 2027/11/28)
+expect this not to work and probably hit you with a few compiler errors, it works fine for me (as of 22:19 2026/11/29)

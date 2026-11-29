@@ -15,4 +15,14 @@ if(cy<ymin){
 if(cy>ymax){
     cy=ymax;
 }
+
+double clampy(double y,double ymin,double ymax){
+    if(y<ymin){
+        return ymin;
+    }
+    if(y>ymax){
+        return ymax;
+    }
+    return y;
+}
 */
